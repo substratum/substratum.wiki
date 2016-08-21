@@ -151,3 +151,30 @@ An example of how to set up a Type 3 overlay from Framework can be found [here](
 If you would like to rename the spinner names, you just need to create a file with NO EXTENSION on the root of the overlay folder:
 
 For example, if I wanted to change the type1a spinner's name for a specific overlay, I would put it like [this](https://github.com/TeamSubstratum/SubstratumThemeTemplate/blob/master/app/src/main/assets/overlays/android/type1a)
+
+## Step 4: Finalize your theme!
+
+To get your theme to show up on Substratum, all you need to ensure that your hero image relates to your theme. The hero image DETERMINES the color of the automatic actionbar and nav bar colors based on the (0,0)'th pixel on your image. Example [here](https://github.com/TeamSubstratum/SubstratumThemeTemplate/blob/master/app/src/main/res/drawable-xxhdpi/heroimage.png).
+
+If you have a completely white image, your actionbar and nav bar will change to that color, and the text colors will determine whether the black text is more visible on that color, or a white color.
+
+## Step 5: Safeguard your theme! Don't let the pirates win!
+
+### DURING THEME DEBUGGING ON YOUR OWN PHONE
+While debugging your application, you should be setting [this line](https://github.com/TeamSubstratum/SubstratumThemeTemplate/blob/master/app/src/main/java/substratum/theme/template/SubstratumLauncher.java#L34) to false so that it doesn't keep triggering antipiracy when you are working.
+
+### If you don't want AntiPiracy
+Set [this value](https://github.com/TeamSubstratum/SubstratumThemeTemplate/blob/master/app/src/main/java/substratum/theme/template/SubstratumLauncher.java#L34) to false and the antipiracy check will report back true to Substratum every time.
+
+### Getting started with AntiPiracy
+1. If you are ready to get AntiPiracy set up, you must first compile your theme as a SIGNED production APK from Android Studio (Build -> Compile Signed APK). Then launch the signed apk on your device and your log will spit out an error log under the name "SubstratumAntiPiracyLog", and you want to copy and paste that into [line 76](https://github.com/TeamSubstratum/SubstratumThemeTemplate/blob/master/app/src/main/java/substratum/theme/template/SubstratumLauncher.java#L76).
+2. Then you would need to go to Play Developer Console. Then access to your app -> Services and APIs, generate a new API key for your app and then paste it in BASE_64_LICENSE_KEY on [line 77](https://github.com/TeamSubstratum/SubstratumThemeTemplate/blob/master/app/src/main/java/substratum/theme/template/SubstratumLauncher.java#L77)
+3. Finally, if you would like to change where it checks for piracy, you should just comment out the .enable lines such as if you would not like to have Amazon App Store piracy checking, just disable it below [this line](https://github.com/TeamSubstratum/SubstratumThemeTemplate/blob/master/app/src/main/java/substratum/theme/template/SubstratumLauncher.java#L76).
+
+_**DO NOT SHARE YOUR SUBSTRATUMLAUNCHER.JAVA FILE IF YOU OPEN SOURCE YOUR THEME AND WANT TO KEEP PIRACY!**_
+
+## Resources
+We have three theme templates available if you get stuck and you can reach out to David Wilson, Jimmy Setiawan, or Jeremy Beck if you run into issues
+* [Magpie example](https://github.com/TeamSubstratum/SubstratumMagpieExample)
+* [Spectrum example](https://github.com/TeamSubstratum/SubstratumSpectrumExample)
+* [Domination example](https://github.com/TeamSubstratum/SubstratumDominationExample)
